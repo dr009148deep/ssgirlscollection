@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#be185d" />
+  <title>SS GIRL'S COLLECTION - ईसागढ़ E-Commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-20 text-slate-800 select-none">
+
+  <!-- Top Offer Ticker -->
+  <div class="bg-gradient-to-r from-pink-700 via-rose-600 to-purple-700 text-white text-xs py-1.5 px-3 text-center font-medium">
+    🚚 ईसागढ़ के चारों तरफ 25-30 KM (पिछोर, चंदेरी, अशोकनगर, नईसराय, खतौरा-बदरवास रोड के 65+ गाँवों) में होम डिलीवरी! | कूपन: <span class="bg-yellow-300 text-slate-900 px-1.5 py-0.5 rounded font-bold">SAHELI50</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-100 px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-600 to-purple-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0 shadow">SS</div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-sm sm:text-base text-slate-900 truncate">SS GIRL'S COLLECTION</h1>
+          <button onclick="openLocationModal()" class="flex items-center gap-1 text-xs text-pink-600 font-semibold truncate">
+            <span>📍</span>
+            <span id="headerLocationText" class="truncate">ईसागढ़ मेन मार्केट / बस स्टैंड</span>
+            <span>▼</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAdminLogin()" class="bg-slate-900 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 shadow-sm">
+          <span>⚙️</span><span>Admin</span>
+        </button>
+        <button onclick="switchTab('wishlist')" class="relative p-2 bg-rose-50 text-rose-600 rounded-full">
+          ❤️
+          <span id="wishBadge" class="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+        </button>
+        <button onclick="switchTab('cart')" class="relative p-2 bg-indigo-600 text-white rounded-full shadow">
+          🛒
+          <span id="cartBadge" class="absolute -top-1 -right-1 bg-amber-400 text-slate-900 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="max-w-3xl mx-auto mt-2">
+      <input id="searchInput" oninput="renderProducts()" type="text" placeholder="🔍 कुर्ती, फ्रॉक, जींस, लहंगा, शरारा या साइज खोजें..." class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-pink-500" />
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-3xl mx-auto px-3 pt-3">
+
+    <!-- SHOP TAB -->
+    <div id="tab-shop">
+      <!-- Delivery Area Banner -->
+      <div class="bg-white border border-pink-100 rounded-2xl p-3 mb-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-start gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">🚚</div>
+          <div>
+            <p class="text-xs font-bold text-slate-800" id="deliveryBannerTitle">डिलीवरी क्षेत्र: ईसागढ़ मेन मार्केट / बस स्टैंड (1 किमी)</p>
+            <p class="text-[11px] text-slate-500" id="deliveryBannerSub">2 घंटे में फास्ट डिलीवरी • चार्ज: FREE (₹499+ पर सभी गाँवों में FREE)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openLocationModal()" class="bg-pink-50 text-pink-700 border border-pink-200 text-xs font-bold px-3 py-1.5 rounded-xl">📍 गाँव / रूट चुनें</button>
+          <a href="https://maps.google.com/?q=Bus+Stand+Guru+Mandir+Isagarh+Madhya+Pradesh" target="_blank" class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold px-3 py-1.5 rounded-xl">🗺️ शॉप लोकेशन</a>
+        </div>
+      </div>
+
+      <!-- Hero Promo Card -->
+      <div class="bg-gradient-to-br from-rose-700 via-pink-600 to-purple-800 rounded-2xl p-4 text-white mb-4 shadow-md">
+        <div class="flex flex-wrap items-center gap-1.5 mb-2">
+          <span class="bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">ISAGARH 25-30 KM 360° COVERAGE</span>
+          <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">कूपन: SS10 (10% छूट)</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-extrabold leading-snug mb-1">ईसागढ़ से पिछोर, चंदेरी, अशोकनगर व नईसराय–खतौरा–बदरवास रोड तक सीधा होम डिलीवरी!</h2>
+        <p class="text-xs text-pink-100 mb-3">• Cash on Delivery (COD) उपलब्ध • मोबाइल OTP वेरिफिकेशन • 24 घंटे में आसान रिटर्न व एक्सचेंज</p>
+        <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+          <span class="bg-black/25 px-2.5 py-1 rounded-lg">📍 बस स्टैंड, गुरु मंदिर के पास, ईसागढ़</span>
+          <span class="bg-black/25 px-2.5 py-1 rounded-lg">🔄 24-Hr Easy Return</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3" id="categoryPills"></div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </div>
+
+    <!-- WISHLIST TAB -->
+    <div id="tab-wishlist" class="hidden">
+      <h2 class="text-base font-extrabold mb-3">❤️ मेरी विशलिस्ट (Saved Items)</h2>
+      <div id="wishlistGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </div>
+
+    <!-- CART TAB -->
+    <div id="tab-cart" class="hidden">
+      <h2 class="text-base font-extrabold mb-3">🛒 मेरा शॉपिंग कार्ट</h2>
+      <div id="cartItemsContainer" class="space-y-2.5 mb-4"></div>
+
+      <div id="cartSummaryBox" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 hidden">
+        <div class="flex gap-2">
+          <input id="couponInput" type="text" placeholder="कूपन कोड (SS10 या SAHELI50)" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-xs uppercase" />
+          <button onclick="applyCoupon()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">Apply</button>
+        </div>
+        <p id="couponMsg" class="text-xs font-semibold"></p>
+
+        <div class="border-t pt-2.5 space-y-1.5 text-xs">
+          <div class="flex justify-between"><span>सामान का कुल मूल्य (Subtotal):</span><span id="subTotalText" class="font-bold">₹0</span></div>
+          <div class="flex justify-between text-emerald-600"><span>कूपन डिस्काउंट:</span><span id="discountText" class="font-bold">-₹0</span></div>
+          <div class="flex justify-between"><span>होम डिलीवरी चार्ज (<span id="cartVillageName">ईसागढ़</span>):</span><span id="deliveryFeeText" class="font-bold">FREE</span></div>
+          <div class="flex justify-between text-sm font-extrabold text-slate-900 border-t pt-2"><span>कुल देय राशि (Grand Total):</span><span id="grandTotalText" class="text-pink-600">₹0</span></div>
+        </div>
+
+        <button onclick="openCheckoutModal()" class="w-full bg-gradient-to-r from-pink-600 to-rose-600 text-white font-extrabold py-3 rounded-xl text-sm shadow">
+          ✅ ऑर्डर बुक करें (OTP + COD डिलीवरी)
+        </button>
+      </div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div id="tab-orders" class="hidden">
+      <h2 class="text-base font-extrabold mb-3">📦 मेरे ऑर्डर्स व 24-घंटे रिटर्न</h2>
+      <div id="ordersListContainer" class="space-y-3"></div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 py-1.5 text-center text-[11px] font-bold">
+      <button onclick="switchTab('shop')" id="nav-shop" class="text-pink-600 flex flex-col items-center gap-0.5">
+        <span class="text-base">🏪</span><span>शॉप</span>
+      </button>
+      <button onclick="switchTab('wishlist')" id="nav-wishlist" class="text-slate-500 flex flex-col items-center gap-0.5">
+        <span class="text-base">❤️</span><span>विशलिस्ट</span>
+      </button>
+      <button onclick="switchTab('cart')" id="nav-cart" class="text-slate-500 flex flex-col items-center gap-0.5">
+        <span class="text-base">🛒</span><span>कार्ट (<span id="navCartCount">0</span>)</span>
+      </button>
+      <button onclick="switchTab('orders')" id="nav-orders" class="text-slate-500 flex flex-col items-center gap-0.5">
+        <span class="text-base">📦</span><span>ऑर्डर्स</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-4 relative">
+      <button onclick="closeModal('productModal')" class="sticky top-0 float-right bg-slate-100 w-8 h-8 rounded-full font-bold text-slate-700">✕</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- LOCATION / VILLAGE SELECTOR MODAL -->
+  <div id="locationModal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col p-4">
+      <div class="flex justify-between items-center pb-2 border-b">
+        <h3 class="font-extrabold text-sm">📍 ईसागढ़ व चारों तरफ़ 25-30 KM गाँव चुनें</h3>
+        <button onclick="closeModal('locationModal')" class="bg-slate-100 w-8 h-8 rounded-full font-bold">✕</button>
+      </div>
+      <input id="villageSearchInput" oninput="renderVillages()" type="text" placeholder="🔍 अपने गाँव का नाम लिखें (जैसे: कदवाया, नईसराय, आनंदपुर, खतौरा...)" class="my-2.5 w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+      <div id="villageListContainer" class="overflow-y-auto space-y-1.5 flex-1 pr-1"></div>
+      <div class="border-t pt-2.5 mt-2">
+        <p class="text-[11px] font-bold text-slate-600 mb-1">लिस्ट में गाँव न मिले तो नीचे नाम लिखें (25 KM के भीतर):</p>
+        <div class="flex gap-2">
+          <input id="customVillageInput" type="text" placeholder="गाँव का नाम और रूट लिखें..." class="flex-1 border border-slate-300 rounded-xl px-3 py-1.5 text-xs" />
+          <button onclick="selectCustomVillage()" class="bg-pink-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">चुनें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & OTP MODAL -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-sm">🚚 होम डिलीवरी व OTP वेरिफिकेशन</h3>
+        <button onclick="closeModal('checkoutModal')" class="bg-slate-100 w-8 h-8 rounded-full font-bold">✕</button>
+      </div>
+      <input id="custName" type="text" placeholder="आपका पूरा नाम *" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+      <input id="custPhone" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर *" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+      <textarea id="custAddress" rows="2" placeholder="पूरा पता / मोहल्ला / लैंडमार्क *" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs"></textarea>
+      
+      <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold">मोबाइल OTP वेरिफिकेशन:</span>
+          <button onclick="sendDemoOtp()" class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">OTP भेजें</button>
+        </div>
+        <p id="otpHintText" class="text-[11px] text-emerald-700 font-semibold hidden"></p>
+        <input id="otpInput" type="number" placeholder="4-अंकों का OTP डालें" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs" />
+      </div>
+
+      <div class="text-xs font-bold text-slate-700">
+        पेमेंट मोड: <span class="text-emerald-600">💵 Cash on Delivery (COD - घर पहुँचने पर कैश दें)</span>
+      </div>
+
+      <button onclick="placeOrder()" class="w-full bg-emerald-600 text-white font-extrabold py-3 rounded-xl text-sm shadow">
+        🎉 ऑर्डर कन्फर्म करें व WhatsApp पर भेजें
+      </button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="adminModal" class="fixed inset-0 bg-black/70 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-4 space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-sm text-slate-900">⚙️ दुकानदार एडमिन पैनल (SS GIRL'S COLLECTION)</h3>
+        <button onclick="closeModal('adminModal')" class="bg-slate-100 w-8 h-8 rounded-full font-bold">✕</button>
+      </div>
+
+      <!-- Shop WhatsApp Setting -->
+      <div class="bg-pink-50 p-3 rounded-2xl border border-pink-200 space-y-2">
+        <label class="text-xs font-extrabold text-pink-900 block">📱 दुकान का WhatsApp नंबर (जिस पर ऑर्डर आएंगे):</label>
+        <div class="flex gap-2">
+          <input id="adminWhatsappInput" type="tel" placeholder="9198XXXXXXXX" class="flex-1 border border-pink-300 rounded-xl px-3 py-1.5 text-xs bg-white" />
+          <button onclick="saveShopWhatsapp()" class="bg-pink-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">सेव करें</button>
+        </div>
+      </div>
+
+      <!-- Add New Product -->
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+        <h4 class="text-xs font-extrabold text-slate-800">➕ नया कपड़ा / स्टॉक जोड़ें</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="newTitle" type="text" placeholder="कपड़े का नाम (जैसे: जयपुरी कुर्ती सेट)" class="border rounded-xl px-2.5 py-1.5 text-xs bg-white" />
+          <select id="newCat" class="border rounded-xl px-2.5 py-1.5 text-xs bg-white">
+            <option value="कुर्ती व सूट">कुर्ती व सूट</option>
+            <option value="टॉप्स व जींस">टॉप्स व जींस</option>
+            <option value="किड्स फ्रॉक व गाउन">किड्स फ्रॉक व गाउन</option>
+            <option value="लहंगा व शरारा">लहंगा व शरारा</option>
+          </select>
+          <input id="newPrice" type="number" placeholder="सेल प्राइस ₹ (जैसे: 599)" class="border rounded-xl px-2.5 py-1.5 text-xs bg-white" />
+          <input id="newMrp" type="number" placeholder="MRP ₹ (जैसे: 899)" class="border rounded-xl px-2.5 py-1.5 text-xs bg-white" />
+          <input id="newSizes" type="text" placeholder="साइज/ईयर (S,M,L,XL या 4-5 Yrs)" class="border rounded-xl px-2.5 py-1.5 text-xs bg-white" />
+          <input id="newColors" type="text" placeholder="कलर (Red, Pink, Black)" class="border rounded-xl px-2.5 py-1.5 text-xs bg-white" />
+        </div>
+        <input id="newImg" type="url" placeholder="फोटो लिंक (ImgBB लिंक या खाली छोड़ें)" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white" />
+        <button onclick="addNewProduct()" class="w-full bg-slate-900 text-white text-xs font-bold py-2 rounded-xl">स्टॉक में जोड़ें</button>
+      </div>
+
+      <!-- Manage Products -->
+      <div>
+        <h4 class="text-xs font-extrabold text-slate-800 mb-2">📦 मौजूदा स्टॉक लिस्ट (हटाने के लिए Delete दबाएं)</h4>
+        <div id="adminProductList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- INITIAL DATA ---
+    let shopWhatsapp = localStorage.getItem('ss_whatsapp') || '919999999999';
+    
+    const defaultProducts = [
+      {
+        id: 1, title: 'फ्लोरल अनारकली कुर्ती पैंट दुपट्टा सेट', category: 'कुर्ती व सूट',
+        price: 699, mrp: 1099, rating: 4.8, reviews: 42,
+        colors: ['रानी पिंक', 'वाइन', 'मस्टर्ड येलो'],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        img: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500&q=80',
+        desc: 'प्रीमियम रेयॉन कॉटन फैब्रिक, ईसागढ़ व आसपास के शादी-ब्याह और डेली वियर के लिए बेहतरीन फिटिंग।'
+      },
+      {
+        id: 2, title: 'गर्ल्स पार्टी वियर नेट प्रिंसेस फ्रॉक', category: 'किड्स फ्रॉक व गाउन',
+        price: 549, mrp: 850, rating: 4.9, reviews: 31,
+        colors: ['पीच', 'स्काई ब्लू', 'रेड'],
+        sizes: ['2-3 Yrs', '4-5 Yrs', '6-7 Yrs', '8-10 Yrs'],
+        img: 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&q=80',
+        desc: 'सॉफ्ट कॉटन लाइनिंग के साथ बच्चों के लिए बेहद आरामदायक पार्टी वियर फ्रॉक।'
+      },
+      {
+        id: 3, title: 'ट्रेंडी क्रॉप टॉप व हाई-वेस्ट डेनिम जींस कॉम्बो', category: 'टॉप्स व जींस',
+        price: 799, mrp: 1199, rating: 4.7, reviews: 28,
+        colors: ['ब्लैक-ब्लू', 'व्हाइट-आइस ब्लू'],
+        sizes: ['28', '30', '32', '34'],
+        img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&q=80',
+        desc: 'स्ट्रेचेबल डेनिम जींस और स्टाइलिश टॉप का लेटेस्ट कलेक्शन।'
+      },
+      {
+        id: 4, title: 'ब्राइडल मिरर वर्क शरारा सूट सेट', category: 'लहंगा व शरारा',
+        price: 1199, mrp: 1799, rating: 4.9, reviews: 54,
+        colors: ['एमराल्ड ग्रीन', 'मैरून', 'नेवी ब्लू'],
+        sizes: ['M', 'L', 'XL'],
+        img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80',
+        desc: 'फेस्टिवल और वेडिंग स्पेशल हेवी एम्ब्रॉयडरी व मिरर वर्क शरारा सेट।'
+      }
+    ];
+
+    const villages = [
+      { name: 'ईसागढ़ मेन मार्केट / बस स्टैंड / गुरु मंदिर', route: 'ईसागढ़ लोकल (1 किमी)', fee: 0, time: '2 घंटे में डिलीवरी' },
+      { name: 'बजरिया मोहल्ला / मंडी रोड / कॉलेज कॉलोनी', route: 'ईसागढ़ लोकल (2-3 किमी)', fee: 0, time: '2 घंटे में डिलीवरी' },
+      { name: 'महुआन / पिपरौदा बुजुर्ग / बमनावर', route: 'पिछोर रोड (5-10 किमी)', fee: 20, time: 'उसी दिन डिलीवरी' },
+      { name: 'कदवाया (बीजासन माता रोड) / गहोरा', route: 'पिछोर रोड (14-18 किमी)', fee: 30, time: 'उसी दिन डिलीवरी' },
+      { name: 'एंडोर / छपरा / मुंडेरी / मनपुरा बॉर्डर', route: 'पिछोर रोड (20-28 किमी)', fee: 40, time: '24 घंटे में डिलीवरी' },
+      { name: 'पारसोल / खिरिया देवत', route: 'चंदेरी रोड (6-10 किमी)', fee: 20, time: 'उसी दिन डिलीवरी' },
+      { name: 'श्री आनंदपुर धाम / ढाकोनी / सरसखेड़ी', route: 'चंदेरी रोड (12-16 किमी)', fee: 30, time: 'उसी दिन डिलीवरी' },
+      { name: 'पिपरेसरा / जंघार / धुर्रा / थूबोन जी रोड', route: 'चंदेरी रोड (20-26 किमी)', fee: 40, time: '24 घंटे में डिलीवरी' },
+      { name: 'महिदपुर / मढ़ी महिदपुर / संदोह', route: 'अशोकनगर रोड (6-11 किमी)', fee: 20, time: 'उसी दिन डिलीवरी' },
+      { name: 'बहेरिया / आमखेड़ा / अमरोद सिंगराना', route: 'अशोकनगर रोड (14-18 किमी)', fee: 30, time: 'उसी दिन डिलीवरी' },
+      { name: 'पहाड़ा खुर्द / बरोद / शाढ़ौरा क्रॉसिंग', route: 'अशोकनगर रोड (20-26 किमी)', fee: 40, time: '24 घंटे में डिलीवरी' },
+      { name: 'आमखेड़ा नईसराय / नईसराय मेन मार्केट', route: 'नईसराय रोड (12-15 किमी)', fee: 25, time: 'उसी दिन डिलीवरी' },
+      { name: 'डुंगासरा / रुसल्ला / रांवसर जागीर / शाढ़ौरा', route: 'शाढ़ौरा-नईसराय क्षेत्र (18-25 किमी)', fee: 35, time: '24 घंटे में डिलीवरी' },
+      { name: 'देरखा / अकईघाट / घुरवार कलां / हैदर', route: 'खतौरा-बदरवास रोड (16-21 किमी)', fee: 35, time: '24 घंटे में डिलीवरी' },
+      { name: 'खतौरा मेन मार्केट / बरोदिया / बदरवास रोड सीमा', route: 'खतौरा-बदरवास रोड (22-28 किमी)', fee: 40, time: '24 घंटे में डिलीवरी' }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('ss_products')) || defaultProducts;
+    let wishlist = JSON.parse(localStorage.getItem('ss_wishlist')) || [];
+    let cart = JSON.parse(localStorage.getItem('ss_cart')) || [];
+    let orders = JSON.parse(localStorage.getItem('ss_orders')) || [];
+    let selectedVillage = JSON.parse(localStorage.getItem('ss_village')) || villages[0];
+    let activeCategory = 'सभी';
+    let appliedDiscount = 0;
+    let generatedOtp = null;
+
+    // --- INIT ---
+    function init() {
+      updateLocationUI();
+      renderCategories();
+      renderProducts();
+      updateBadges();
+    }
+
+    function updateLocationUI() {
+      document.getElementById('headerLocationText').innerText = selectedVillage.name;
+      document.getElementById('deliveryBannerTitle').innerText = `डिलीवरी क्षेत्र: ${selectedVillage.name}`;
+      document.getElementById('deliveryBannerSub').innerText = `${selectedVillage.route} • ${selectedVillage.time} • चार्ज: ${selectedVillage.fee === 0 ? 'FREE' : '₹' + selectedVillage.fee} (₹499+ पर FREE)`;
+      document.getElementById('cartVillageName').innerText = selectedVillage.name;
+    }
+
+    function renderCategories() {
+      const cats = ['सभी', 'कुर्ती व सूट', 'टॉप्स व जींस', 'किड्स फ्रॉक व गाउन', 'लहंगा व शरारा'];
+      document.getElementById('categoryPills').innerHTML = cats.map(c => `
+        <button onclick="activeCategory='${c}'; renderCategories(); renderProducts();"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border ${activeCategory === c ? 'bg-pink-600 text-white border-pink-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200'}">
+          ${c}
+        </button>
+      `).join('');
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'सभी' || p.category === activeCategory;
+        const matchQ = p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.sizes.join(' ').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('productGrid').innerHTML = filtered.map(p => {
+        const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const isWished = wishlist.includes(p.id);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] bg-slate-100 cursor-pointer" onclick="openProductModal(${p.id})">
+              <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md">${off}% OFF</span>
+              <button onclick="event.stopPropagation(); toggleWish(${p.id})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-xs shadow">
+                ${isWished ? '❤️' : '🤍'}
+              </button>
+              <span class="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded">⭐ ${p.rating} (${p.reviews})</span>
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] text-pink-600 font-bold">${p.category}</p>
+                <h3 onclick="openProductModal(${p.id})" class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5 cursor-pointer">${p.title}</h3>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                  <span class="text-sm font-extrabold text-slate-900">₹${p.price}</span>
+                  <span class="text-[11px] text-slate-400 line-through">₹${p.mrp}</span>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-0.5 truncate">साइज: ${p.sizes.join(', ')}</p>
+              </div>
+              <div class="mt-2.5 space-y-1.5">
+                <button onclick="openProductModal(${p.id})" class="w-full bg-pink-600 text-white text-[11px] font-bold py-1.5 rounded-lg">साइज चुनें / खरीदें</button>
+                <button onclick="orderDirectWhatsapp(${p.id})" class="w-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold py-1 rounded-lg flex items-center justify-center gap-1">
+                  <span>💬 WhatsApp ऑर्डर</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- PRODUCT DETAIL MODAL ---
+    let modalSelectedColor = '';
+    let modalSelectedSize = '';
+
+    function openProductModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      modalSelectedColor = p.colors[0];
+      modalSelectedSize = p.sizes[0];
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+
+      document.getElementById('productModalContent').innerHTML = `
+        <img src="${p.img}" class="w-full h-64 object-cover rounded-2xl mb-3 bg-slate-100" />
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-pink-600">${p.category}</span>
+          <span class="text-xs font-bold text-amber-600">⭐ ${p.rating} (${p.reviews} रिव्यूज़)</span>
+        </div>
+        <h2 class="text-base font-extrabold text-slate-900 mt-1">${p.title}</h2>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span class="text-xl font-extrabold text-pink-600">₹${p.price}</span>
+          <span class="text-xs text-slate-400 line-through">₹${p.mrp}</span>
+          <span class="text-xs font-bold text-emerald-600">(${off}% छूट)</span>
+        </div>
+
+        <div class="mt-3">
+          <p class="text-xs font-bold text-slate-700 mb-1.5">कलर चुनें:</p>
+          <div class="flex flex-wrap gap-2" id="modalColorBtns">
+            ${p.colors.map(c => `<button onclick="selectModalColor('${c}')" class="color-btn px-3 py-1 rounded-lg text-xs font-bold border ${c === modalSelectedColor ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700'}">${c}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <p class="text-xs font-bold text-slate-700 mb-1.5">साइज / ईयर चुनें:</p>
+          <div class="flex flex-wrap gap-2" id="modalSizeBtns">
+            ${p.sizes.map(s => `<button onclick="selectModalSize('${s}')" class="size-btn px-3 py-1 rounded-lg text-xs font-bold border ${s === modalSelectedSize ? 'bg-pink-600 text-white border-pink-600' : 'bg-white text-slate-700'}">${s}</button>`).join('')}
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 mt-3 bg-slate-50 p-2.5 rounded-xl">${p.desc}</p>
+        <div class="text-[11px] text-emerald-700 font-semibold mt-2">✅ ${selectedVillage.name} में COD उपलब्ध • 🔄 24 घंटे में आसान रिटर्न</div>
+
+        <div class="grid grid-cols-2 gap-2 mt-4">
+          <button onclick="addToCart(${p.id})" class="bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs">🛒 कार्ट में जोड़ें</button>
+          <button onclick="orderDirectWhatsapp(${p.id}, true)" class="bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs">💬 WhatsApp ऑर्डर</button>
+        </div>
+        <button onclick="shareProduct(${p.id})" class="w-full mt-2 bg-slate-100 text-slate-700 font-bold py-2 rounded-xl text-xs">🔗 प्रोडक्ट लिंक शेयर करें</button>
+      `;
+      openModal('productModal');
+    }
+
+    function selectModalColor(c) {
+      modalSelectedColor = c;
+      document.querySelectorAll('.color-btn').forEach(b => {
+        b.className = `color-btn px-3 py-1 rounded-lg text-xs font-bold border ${b.innerText === c ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700'}`;
+      });
+    }
+
+    function selectModalSize(s) {
+      modalSelectedSize = s;
+      document.querySelectorAll('.size-btn').forEach(b => {
+        b.className = `size-btn px-3 py-1 rounded-lg text-xs font-bold border ${b.innerText === s ? 'bg-pink-600 text-white border-pink-600' : 'bg-white text-slate-700'}`;
+      });
+    }
+
+    function orderDirectWhatsapp(id, fromModal = false) {
+      const p = products.find(x => x.id === id);
+      const color = fromModal ? modalSelectedColor : p.colors[0];
+      const size = fromModal ? modalSelectedSize : p.sizes[0];
+      const msg = `नमस्ते *SS GIRL'S COLLECTION (ईसागढ़)*! 🛍️%0Aमुझे यह कपड़ा ऑर्डर करना है:%0A• *प्रोडक्ट:* ${p.title}%0A• *प्राइस:* ₹${p.price}%0A• *कलर:* ${color}%0A• *साइज/ईयर:* ${size}%0A• *डिलीवरी गाँव:* ${selectedVillage.name}%0A• *पेमेंट:* Cash on Delivery (COD)%0A• *फोटो लिंक:* ${p.img}`;
+      window.open(`https://wa.me/${shopWhatsapp}?text=${msg}`, '_blank');
+    }
+
+    function shareProduct(id) {
+      const p = products.find(x => x.id === id);
+      const text = `SS GIRL'S COLLECTION (ईसागढ़) पर देखें: ${p.title} मात्र ₹${p.price} में! ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: p.title, text: text, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(text);
+        alert('प्रोडक्ट लिंक कॉपी हो गया है!');
+      }
+    }
+
+    // --- WISHLIST & CART ---
+    function toggleWish(id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+      else wishlist.push(id);
+      localStorage.setItem('ss_wishlist', JSON.stringify(wishlist));
+      renderProducts();
+      renderWishlist();
+      updateBadges();
+    }
+
+    function renderWishlist() {
+      const items = products.filter(p => wishlist.includes(p.id));
+      document.getElementById('wishlistGrid').innerHTML = items.length ? items.map(p => `
+        <div class="bg-white rounded-2xl p-2.5 border shadow-sm">
+          <img src="${p.img}" class="w-full h-36 object-cover rounded-xl mb-2" />
+          <h4 class="text-xs font-bold truncate">${p.title}</h4>
+          <p class="text-xs font-extrabold text-pink-600 mt-0.5">₹${p.price}</p>
+          <div class="flex gap-1.5 mt-2">
+            <button onclick="openProductModal(${p.id})" class="flex-1 bg-pink-600 text-white text-[11px] font-bold py-1.5 rounded-lg">खरीदें</button>
+            <button onclick="toggleWish(${p.id})" class="bg-slate-100 px-2.5 rounded-lg text-xs">🗑️</button>
+          </div>
+        </div>
+      `).join('') : '<p class="col-span-full text-center text-xs text-slate-500 py-10">आपकी विशलिस्ट खाली है।</p>';
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const existing = cart.find(c => c.id === id && c.color === modalSelectedColor && c.size === modalSelectedSize);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, title: p.title, price: p.price, img: p.img, color: modalSelectedColor, size: modalSelectedSize, qty: 1 });
+      localStorage.setItem('ss_cart', JSON.stringify(cart));
+      updateBadges();
+      closeModal('productModal');
+      switchTab('cart');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const summary = document.getElementById('cartSummaryBox');
+      if (!cart.length) {
+        container.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-500 border">आपका कार्ट खाली है। शॉप से कपड़े जोड़ें!</div>';
+        summary.classList.add('hidden');
+        return;
+      }
+      summary.classList.remove('hidden');
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white p-3 rounded-2xl border flex gap-3 items-center shadow-sm">
+          <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover bg-slate-100" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold truncate">${item.title}</h4>
+            <p class="text-[11px] text-slate-500">कलर: ${item.color} | साइज: ${item.size}</p>
+            <p class="text-xs font-extrabold text-pink-600 mt-0.5">₹${item.price} × ${item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 bg-slate-100 rounded-lg font-bold text-xs">-</button>
+            <span class="text-xs font-bold">${item.qty}</span>
+            <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 bg-slate-100 rounded-lg font-bold text-xs">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const subTotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const delFee = subTotal >= 499 ? 0 : selectedVillage.fee;
+      const grand = Math.max(0, subTotal - appliedDiscount + delFee);
+
+      document.getElementById('subTotalText').innerText = `₹${subTotal}`;
+      document.getElementById('discountText').innerText = `-₹${appliedDiscount}`;
+      document.getElementById('deliveryFeeText').innerText = delFee === 0 ? 'FREE' : `₹${delFee}`;
+      document.getElementById('grandTotalText').innerText = `₹${grand}`;
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      localStorage.setItem('ss_cart', JSON.stringify(cart));
+      updateBadges();
+      renderCart();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const subTotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const msg = document.getElementById('couponMsg');
+      if (code === 'SS10') {
+        appliedDiscount = Math.round(subTotal * 0.10);
+        msg.innerText = `✅ कूपन SS10 लागू! ₹${appliedDiscount} की बचत हुई।`;
+        msg.className = 'text-xs font-bold text-emerald-600';
+      } else if (code === 'SAHELI50' && subTotal >= 499) {
+        appliedDiscount = 50;
+        msg.innerText = '✅ कूपन SAHELI50 लागू! ₹50 की छूट मिली।';
+        msg.className = 'text-xs font-bold text-emerald-600';
+      } else {
+        appliedDiscount = 0;
+        msg.innerText = '❌ अमान्य कूपन या न्यूनतम ऑर्डर ₹499 होना चाहिए।';
+        msg.className = 'text-xs font-bold text-rose-600';
+      }
+      renderCart();
+    }
+
+    // --- VILLAGES ---
+    function openLocationModal() {
+      renderVillages();
+      openModal('locationModal');
+    }
+
+    function renderVillages() {
+      const q = document.getElementById('villageSearchInput').value.toLowerCase();
+      const list = villages.filter(v => v.name.toLowerCase().includes(q) || v.route.toLowerCase().includes(q));
+      document.getElementById('villageListContainer').innerHTML = list.map((v, i) => `
+        <button onclick='selectVillage(${JSON.stringify(v)})' class="w-full text-left p-2.5 rounded-xl border hover:border-pink-500 flex justify-between items-center ${selectedVillage.name === v.name ? 'bg-pink-50 border-pink-500' : 'bg-white'}">
+          <div>
+            <p class="text-xs font-bold text-slate-800">${v.name}</p>
+            <p class="text-[10px] text-slate-500">${v.route} • ${v.time}</p>
+          </div>
+          <span class="text-xs font-extrabold text-emerald-600">${v.fee === 0 ? 'FREE' : '₹' + v.fee}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectVillage(v) {
+      selectedVillage = v;
+      localStorage.setItem('ss_village', JSON.stringify(v));
+      updateLocationUI();
+      renderCart();
+      closeModal('locationModal');
+    }
+
+    function selectCustomVillage() {
+      const val = document.getElementById('customVillageInput').value.trim();
+      if (!val) return;
+      selectVillage({ name: val, route: 'कस्टम गाँव (25 KM क्षेत्र)', fee: 35, time: '24 घंटे में डिलीवरी' });
+    }
+
+    // --- CHECKOUT & OTP ---
+    function openCheckoutModal() {
+      openModal('checkoutModal');
+    }
+
+    function sendDemoOtp() {
+      const phone = document.getElementById('custPhone').value.trim();
+      if (phone.length < 10) return alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');
+      generatedOtp = Math.floor(1000 + Math.random() * 9000);
+      const hint = document.getElementById('otpHintText');
+      hint.innerText = `📲 आपका वेरिफिकेशन OTP है: ${generatedOtp}`;
+      hint.classList.remove('hidden');
+    }
+
+    function placeOrder() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const addr = document.getElementById('custAddress').value.trim();
+      const otp = document.getElementById('otpInput').value.trim();
+
+      if (!name || phone.length < 10 || !addr) return alert('कृपया नाम, मोबाइल नंबर और पता भरें।');
+      if (!generatedOtp || otp != generatedOtp) return alert('कृपया पहले OTP भेजें और सही 4-अंकों का OTP डालें।');
+
+      const subTotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const delFee = subTotal >= 499 ? 0 : selectedVillage.fee;
+      const grand = Math.max(0, subTotal - appliedDiscount + delFee);
+      const orderId = 'SS' + Math.floor(10000 + Math.random() * 90000);
+
+      const newOrder = {
+        id: orderId, date: new Date().toLocaleString('hi-IN'),
+        customer: name, phone, address: `${addr}, ${selectedVillage.name}`,
+        items: [...cart], total: grand, status: 'Confirmed (COD)', returned: false
+      };
+      orders.unshift(newOrder);
+      localStorage.setItem('ss_orders', JSON.stringify(orders));
+
+      const itemsSummary = cart.map(i => `• ${i.title} (${i.color}, ${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join('%0A');
+      const waMsg = `🛍️ *नया ऑनलाइन ऑर्डर - SS GIRL'S COLLECTION (ईसागढ़)*%0A*ऑर्डर ID:* ${orderId}%0A*ग्राहक:* ${name} (${phone})%0A*गाँव/पता:* ${addr}, ${selectedVillage.name}%0A*आइटम्स:*%0A${itemsSummary}%0A*कुल राशि (COD):* ₹${grand}`;
+
+      cart = [];
+      appliedDiscount = 0;
+      localStorage.setItem('ss_cart', JSON.stringify(cart));
+      updateBadges();
+      closeModal('checkoutModal');
+      switchTab('orders');
+      window.open(`https://wa.me/${shopWhatsapp}?text=${waMsg}`, '_blank');
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('ordersListContainer');
+      container.innerHTML = orders.length ? orders.map((o, idx) => `
+        <div class="bg-white p-3.5 rounded-2xl border shadow-sm space-y-2">
+          <div class="flex justify-between items-center border-b pb-1.5">
+            <span class="text-xs font-extrabold text-indigo-700">ऑर्डर #${o.id}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${o.returned ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${o.returned ? '🔄 Return Requested' : o.status}</span>
+          </div>
+          <p class="text-[11px] text-slate-500">${o.date} • ${o.address}</p>
+          <div class="text-xs space-y-1">
+            ${o.items.map(i => `<div>• ${i.title} (${i.color}, ${i.size}) × ${i.qty}</div>`).join('')}
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t">
+            <span class="text-xs font-extrabold">कुल राशि: ₹${o.total}</span>
+            ${!o.returned ? `<button onclick="requestReturn(${idx})" class="bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-bold px-2.5 py-1 rounded-lg">🔄 24-Hr रिटर्न करें</button>` : ''}
+          </div>
+        </div>
+      `).join('') : '<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-500 border">अभी तक कोई ऑर्डर नहीं है।</div>';
+    }
+
+    function requestReturn(idx) {
+      if (!confirm('क्या आप 24-घंटे रिटर्न/एक्सचेंज नीति के तहत इस ऑर्डर को वापस करना चाहते हैं?')) return;
+      orders[idx].returned = true;
+      localStorage.setItem('ss_orders', JSON.stringify(orders));
+      renderOrders();
+      window.open(`https://wa.me/${shopWhatsapp}?text=नमस्ते SS GIRL'S COLLECTION, मुझे अपने ऑर्डर *#${orders[idx].id}* पर 24-घंटे रिटर्न/एक्सचेंज चाहिए।`, '_blank');
+    }
+
+    // --- ADMIN ---
+    function openAdminLogin() {
+      const pin = prompt('दुकानदार एडमिन पिन डालें (डिफ़ॉल्ट पिन: 1234):');
+      if (pin === '1234') {
+        document.getElementById('adminWhatsappInput').value = shopWhatsapp;
+        renderAdminProducts();
+        openModal('adminModal');
+      } else if (pin !== null) {
+        alert('गलत पिन!');
+      }
+    }
+
+    function saveShopWhatsapp() {
+      const num = document.getElementById('adminWhatsappInput').value.trim();
+      if (num) {
+        shopWhatsapp = num;
+        localStorage.setItem('ss_whatsapp', num);
+        alert('WhatsApp नंबर सेव हो गया!');
+      }
+    }
+
+    function addNewProduct() {
+      const title = document.getElementById('newTitle').value.trim();
+      const category = document.getElementById('newCat').value;
+      const price = Number(document.getElementById('newPrice').value);
+      const mrp = Number(document.getElementById('newMrp').value) || Math.round(price * 1.4);
+      const sizes = document.getElementById('newSizes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const colors = document.getElementById('newColors').value.split(',').map(c => c.trim()).filter(Boolean);
+      const img = document.getElementById('newImg').value.trim() || 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500&q=80';
+
+      if (!title || !price) return alert('कृपया कपड़े का नाम और प्राइस लिखें।');
+
+      products.unshift({
+        id: Date.now(), title, category, price, mrp, rating: 4.9, reviews: 1,
+        sizes: sizes.length ? sizes : ['Free Size'],
+        colors: colors.length ? colors : ['Standard'],
+        img, desc: 'SS GIRL\'S COLLECTION ईसागढ़ का लेटेस्ट कलेक्शन।'
+      });
+      localStorage.setItem('ss_products', JSON.stringify(products));
+      renderProducts();
+      renderAdminProducts();
+      alert('नया कपड़ा जुड़ गया है!');
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('adminProductList').innerHTML = products.map((p, idx) => `
+        <div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl border text-xs">
+          <span class="truncate font-bold flex-1">${p.title} (₹${p.price})</span>
+          <button onclick="deleteProduct(${idx})" class="bg-rose-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold ml-2">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteProduct(idx) {
+      products.splice(idx, 1);
+      localStorage.setItem('ss_products', JSON.stringify(products));
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    // --- NAVIGATION & HELPERS ---
+    function switchTab(tab) {
+      ['shop', 'wishlist', 'cart', 'orders'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).className = `flex flex-col items-center gap-0.5 ${t === tab ? 'text-pink-600' : 'text-slate-500'}`;
+      });
+      if (tab === 'wishlist') renderWishlist();
+      if (tab === 'cart') renderCart();
+      if (tab === 'orders') renderOrders();
+    }
+
+    function updateBadges() {
+      document.getElementById('wishBadge').innerText = wishlist.length;
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').innerText = totalQty;
+      document.getElementById('navCartCount').innerText = totalQty;
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    init();
+  </script>
+</body>
+</html>
